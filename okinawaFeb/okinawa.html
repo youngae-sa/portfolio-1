@@ -32,16 +32,16 @@
   --color-border-brand:#2850d6;
   --color-border-focus:#3a6bf0;
   --font-family-sans:"Noto Sans KR","Malgun Gothic",sans-serif;
-  --font-size-xs:12px;--font-size-sm:14px;--font-size-md:16px;--font-size-lg:18px;--font-size-xl:20px;--font-size-2xl:24px;--font-size-3xl:30px;--font-size-4xl:36px;
-  --font-line-height-xs:16px;--font-line-height-sm:20px;--font-line-height-md:24px;--font-line-height-lg:28px;--font-line-height-xl:32px;--font-line-height-2xl:38px;--font-line-height-3xl:44px;
+  --font-size-xs:16px;--font-size-sm:16px;--font-size-md:16px;--font-size-lg:18px;--font-size-xl:20px;--font-size-2xl:24px;--font-size-3xl:24px;--font-size-4xl:24px;
+  --font-line-height-xs:20px;--font-line-height-sm:24px;--font-line-height-md:24px;--font-line-height-lg:28px;--font-line-height-xl:32px;--font-line-height-2xl:38px;--font-line-height-3xl:44px;
   --spacing-2xs:2px;--spacing-xs:4px;--spacing-sm:8px;--spacing-md:12px;--spacing-lg:16px;--spacing-xl:24px;--spacing-2xl:32px;--spacing-3xl:48px;--spacing-4xl:64px;
   --radius-sm:4px;--radius-md:8px;--radius-lg:12px;--radius-full:9999px;
   --size-control-md:40px;--size-control-lg:48px;
   --elevation-md:0 4px 8px -2px #1018281A,0 2px 4px -2px #1018280F;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--color-bg-page);color:var(--color-text-primary);font-family:var(--font-family-sans);font-size:var(--font-size-md);line-height:var(--font-line-height-md);word-break:keep-all}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--color-bg-page);color:var(--color-text-primary);font-family:var(--font-family-sans);font-size:var(--font-size-md);line-height:var(--font-line-height-md);word-break:keep-all;overflow-wrap:break-word}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--color-border-focus);outline-offset:2px}
 .skip-link{position:absolute;left:var(--spacing-sm);top:-64px;background:var(--color-bg-brand);color:var(--color-text-on-brand);padding:var(--spacing-md) var(--spacing-lg);border-radius:var(--radius-md);z-index:100}
@@ -64,7 +64,7 @@ a{color:inherit}
 /* Header */
 .site-header{background:var(--color-bg-brand);color:var(--color-text-on-brand);padding:var(--spacing-2xl) 0}
 .trip-year{margin:0 0 var(--spacing-xs);font-size:var(--font-size-sm);line-height:var(--font-line-height-sm);font-weight:500}
-.trip-title{margin:0;font-size:var(--font-size-3xl);line-height:var(--font-line-height-2xl);font-weight:700}
+.trip-title{margin:0;font-size:var(--font-size-3xl);line-height:var(--font-line-height-xl);font-weight:700}
 .trip-dates{margin:var(--spacing-md) 0 0;font-size:var(--font-size-lg);line-height:var(--font-line-height-lg);font-weight:500}
 .trip-meta{margin:var(--spacing-xs) 0 0}
 
@@ -75,9 +75,9 @@ a{color:inherit}
 .info-grid{display:grid;gap:var(--spacing-md)}
 .info-card{background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:var(--radius-lg);padding:var(--spacing-xl)}
 .info-card h3{margin:0 0 var(--spacing-md);font-size:var(--font-size-xl);line-height:var(--font-line-height-lg);font-weight:700}
-.info-card dl{margin:0}
-.info-card dt{font-weight:500;float:left;clear:left;min-width:4.6em}
-.info-card dd{margin:0 0 var(--spacing-xs);overflow:hidden;color:var(--color-text-secondary)}
+.info-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;column-gap:var(--spacing-lg);row-gap:var(--spacing-md);align-items:start}
+.info-card dt{font-weight:500;white-space:nowrap}
+.info-card dd{margin:0;min-width:0;color:var(--color-text-secondary)}
 
 /* Day tabs */
 .day-section{padding:var(--spacing-xl) 0 var(--spacing-sm)}
@@ -136,8 +136,23 @@ a{color:inherit}
 .site-footer p{margin:0 0 var(--spacing-xs)}
 .site-footer .foot-title{font-size:var(--font-size-xl);line-height:var(--font-line-height-lg);font-weight:700;color:var(--color-text-primary)}
 
-@media (min-width:480px){
-  .trip-title{font-size:var(--font-size-4xl);line-height:var(--font-line-height-3xl)}
+@media (max-width:479px){
+  .section-title{font-size:var(--font-size-xl);line-height:var(--font-line-height-lg)}
+  .site-header{padding:var(--spacing-xl) 0}
+  .info-section{padding-top:var(--spacing-xl)}
+  .info-card,.notice-block,.key-note{padding:var(--spacing-lg)}
+  .info-card h3,.notice-block h3{margin-bottom:var(--spacing-sm)}
+  .stay-box{padding:var(--spacing-md) var(--spacing-lg);margin-bottom:var(--spacing-lg)}
+  .tl-item{padding-left:var(--spacing-xl)}
+  .tl-item:before{width:16px;height:16px;border-width:3px;top:var(--spacing-2xs)}
+  .timeline:before{left:7px}
+  .tl-card{padding:var(--spacing-md)}
+  .tl-title{font-size:var(--font-size-lg);line-height:var(--font-line-height-lg)}
+  .day-head h3{font-size:var(--font-size-lg)}
+  .map-actions .btn-map,.map-actions .btn-route{flex:1 1 auto;min-width:0;height:var(--size-control-lg);padding:0 var(--spacing-md)}
+  .day-tab{padding:var(--spacing-sm) 2px}
+  .day-tab .tab-date{line-height:var(--font-line-height-xs)}
+  .check-label{min-height:var(--size-control-lg)}
 }
 @media (min-width:620px){
   .info-grid{grid-template-columns:1fr 1fr}
@@ -191,7 +206,7 @@ a{color:inherit}
                 <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ala+Mahaina+Condo+Hotel" target="_blank" rel="noopener noreferrer" aria-label="Ala Mahaina Condo Hotel 길찾기, 새 창">길찾기</a>
               </div>
             </dd>
-            <dt>3일 차</dt><dd style="margin-top:10px">Hotel Urbansea 2 Matsuo (19일 숙박)
+            <dt>3일 차</dt><dd>Hotel Urbansea 2 Matsuo (19일 숙박)
               <div class="map-actions">
                 <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Urbansea+2+Matsuo" target="_blank" rel="noopener noreferrer" aria-label="Hotel Urbansea 2 Matsuo 지도 보기, 새 창">지도 보기</a>
                 <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hotel+Urbansea+2+Matsuo" target="_blank" rel="noopener noreferrer" aria-label="Hotel Urbansea 2 Matsuo 길찾기, 새 창">길찾기</a>
